@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Tránsito IA Ecuador</title>
-    <!-- Configuración PWA -->
+    <!-- Configuración PWA Nativa -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#003087">
@@ -13,127 +13,167 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
         .bg-ecuador { background-color: #003087; }
-        .text-ecuador { color: #003087; }
-        .safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
+        .hidden-screen { display: none; }
+        .animate-fade { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
-<body class="bg-gray-50">
+<body class="bg-gray-50 overflow-x-hidden">
 
-    <!-- Pantalla de Carga (Splash) -->
-    <div id="splash" class="fixed inset-0 bg-ecuador z-[100] flex flex-col items-center justify-center text-white">
-        <i data-lucide="scale" class="w-20 h-20 mb-4 animate-bounce"></i>
-        <h1 class="text-2xl font-bold">Tránsito IA</h1>
-        <p class="opacity-70">Ecuador</p>
+    <!-- SPLASH SCREEN -->
+    <div id="splash" class="fixed inset-0 bg-[#003087] z-[100] flex flex-col items-center justify-center text-white">
+        <i data-lucide="scale" class="w-16 h-16 mb-4 animate-pulse"></i>
+        <h1 class="text-xl font-bold tracking-widest uppercase">Tránsito IA</h1>
+        <p class="text-sm opacity-60">Ecuador</p>
     </div>
 
-    <!-- Pantalla de Upgrade (Bloqueo) -->
-    <div id="upgrade-screen" class="fixed inset-0 bg-white z-[90] hidden p-8 flex-col justify-center animate-fadeIn">
-        <div class="text-center">
-            <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <i data-lucide="lock" class="text-ecuador w-10 h-10"></i>
+    <!-- PANTALLA DE SUSCRIPCIÓN (BLOQUEO) -->
+    <div id="upgrade-screen" class="fixed inset-0 bg-white z-[90] hidden p-8 flex flex-col justify-center animate-fade">
+        <div class="text-center max-w-sm mx-auto">
+            <div class="bg-blue-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="zap" class="text-[#003087] w-10 h-10 shadow-sm"></i>
             </div>
-            <h2 class="text-2xl font-bold text-ecuador mb-2">¿Quieres seguir analizando multas y accidentes?</h2>
-            <p class="text-gray-500 mb-8">Has usado tu consulta gratis del mes.</p>
+            <h2 class="text-2xl font-bold text-[#003087] mb-2">¿Quieres seguir analizando multas y accidentes?</h2>
+            <p class="text-gray-500 mb-8 font-medium">Has usado tu consulta gratis del mes.</p>
             
             <div class="space-y-4 text-left mb-8">
-                <div class="flex items-center gap-3"><i data-lucide="check-circle" class="text-green-500 w-5"></i> <span class="text-sm">Consultas ilimitadas con IA experta</span></div>
-                <div class="flex items-center gap-3"><i data-lucide="check-circle" class="text-green-500 w-5"></i> <span class="text-sm">Generación de recursos PDF</span></div>
-                <div class="flex items-center gap-3"><i data-lucide="check-circle" class="text-green-500 w-5"></i> <span class="text-sm">Análisis de accidentes con fotos</span></div>
+                <div class="flex items-start gap-3">
+                    <i data-lucide="check-circle-2" class="text-green-500 w-5 h-5 mt-0.5"></i> 
+                    <span class="text-sm text-gray-700 font-medium">Consultas ilimitadas con IA experta en Ley de Tránsito</span>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i data-lucide="check-circle-2" class="text-green-500 w-5 h-5 mt-0.5"></i> 
+                    <span class="text-sm text-gray-700 font-medium">Generación de recursos y demandas en PDF listos para presentar</span>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i data-lucide="check-circle-2" class="text-green-500 w-5 h-5 mt-0.5"></i> 
+                    <span class="text-sm text-gray-700 font-medium">Recordatorios automáticos de plazos</span>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i data-lucide="check-circle-2" class="text-green-500 w-5 h-5 mt-0.5"></i> 
+                    <span class="text-sm text-gray-700 font-medium">Análisis de accidentes con fotos</span>
+                </div>
+                <div class="flex items-start gap-3">
+                    <i data-lucide="check-circle-2" class="text-green-500 w-5 h-5 mt-0.5"></i> 
+                    <span class="text-sm text-gray-700 font-medium">Soporte prioritario</span>
+                </div>
             </div>
 
-            <div class="bg-gray-50 p-4 rounded-2xl border-2 border-blue-100 mb-6 font-bold text-xl text-ecuador">
-                Plan Premium: $5.99/mes
-            </div>
-
-            <button onclick="payWithPayPhone()" class="w-full bg-green-500 text-white font-bold py-5 rounded-2xl shadow-lg mb-4 text-lg">
-                Suscribirme por solo $6.99 al mes
+            <button onclick="payWithPayPhone()" class="w-full bg-[#22C55E] text-white font-bold py-5 rounded-2xl shadow-xl active:scale-95 transition-all text-lg flex items-center justify-center gap-2">
+                Suscribirme por solo $9.99 al mes
             </button>
-            <p class="text-xs text-gray-400 uppercase tracking-widest">Cancela cuando quieras • Pago con PayPhone</p>
+            <p class="text-gray-400 text-xs mt-4">Cancela cuando quieras • Pago seguro con PayPhone</p>
         </div>
     </div>
 
-    <!-- App Principal -->
-    <div id="main-app" class="pb-24">
-        <!-- Header -->
-        <header class="bg-ecuador text-white p-6 rounded-b-[30px] shadow-lg">
-            <div class="flex justify-between items-center mb-4">
+    <!-- PANTALLA DASHBOARD -->
+    <div id="screen-dashboard" class="pb-24">
+        <header class="bg-[#003087] text-white p-8 rounded-b-[40px] shadow-lg">
+            <div class="flex justify-between items-center mb-6 pt-4">
                 <div>
-                    <p class="text-blue-200 text-sm">Bienvenido a</p>
-                    <h1 class="text-xl font-bold">Tránsito IA Ecuador</h1>
+                    <p class="text-blue-200 text-xs font-semibold uppercase tracking-wider">Legal Tech</p>
+                    <h1 class="text-2xl font-bold">Tránsito IA Ecuador</h1>
                 </div>
-                <div class="bg-white/20 p-2 rounded-full"><i data-lucide="bell" class="w-5 h-5"></i></div>
+                <div class="bg-white/10 p-3 rounded-2xl border border-white/10"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+            </div>
+            <div class="bg-white/10 p-4 rounded-2xl flex items-center gap-3 backdrop-blur-sm">
+                <i data-lucide="alert-circle" class="text-blue-200 w-5 h-5"></i>
+                <p class="text-xs">Modo Gratuito: 1 consulta mensual disponible.</p>
             </div>
         </header>
 
-        <!-- Dashboard -->
         <main class="p-6 space-y-4">
-            <div onclick="useFeature('Consultar Multa')" class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100 flex items-center gap-4 active:scale-95 transition-all cursor-pointer">
-                <div class="bg-ecuador p-4 rounded-2xl text-white"><i data-lucide="search"></i></div>
-                <div class="flex-1 font-bold text-gray-700">Consultar Multa</div>
+            <h3 class="font-bold text-gray-400 text-xs uppercase ml-2">Herramientas Legales</h3>
+            
+            <div onclick="accessFeature('Consultar Multa')" class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex items-center gap-5 active:scale-95 transition-all cursor-pointer group">
+                <div class="bg-[#003087] p-4 rounded-2xl text-white group-hover:rotate-6 transition-transform"><i data-lucide="file-search"></i></div>
+                <div class="flex-1">
+                    <p class="font-bold text-gray-800">Consultar Multa</p>
+                    <p class="text-[11px] text-gray-400 font-medium">Analizar infracción por placa</p>
+                </div>
                 <i data-lucide="chevron-right" class="text-gray-300"></i>
             </div>
 
-            <div onclick="useFeature('Chat IA Legal')" class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100 flex items-center gap-4 active:scale-95 transition-all cursor-pointer">
-                <div class="bg-ecuador p-4 rounded-2xl text-white"><i data-lucide="message-square"></i></div>
-                <div class="flex-1 font-bold text-gray-700">Chat IA Legal</div>
+            <div onclick="accessFeature('Chat IA Legal')" class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex items-center gap-5 active:scale-95 transition-all cursor-pointer group">
+                <div class="bg-[#003087] p-4 rounded-2xl text-white group-hover:rotate-6 transition-transform"><i data-lucide="message-square"></i></div>
+                <div class="flex-1">
+                    <p class="font-bold text-gray-800">Chat IA Legal</p>
+                    <p class="text-[11px] text-gray-400 font-medium">Consultas ilimitadas de la LOTTT</p>
+                </div>
                 <i data-lucide="chevron-right" class="text-gray-300"></i>
             </div>
 
-            <div onclick="useFeature('Analizar Accidente')" class="bg-blue-600 p-5 rounded-3xl shadow-sm flex items-center gap-4 active:scale-95 transition-all cursor-pointer">
-                <div class="bg-white/20 p-4 rounded-2xl text-white"><i data-lucide="shield-alert"></i></div>
-                <div class="flex-1 font-bold text-white">Analizar Accidente</div>
-                <i data-lucide="chevron-right" class="text-white/50"></i>
+            <div onclick="accessFeature('Analizar Accidente')" class="bg-blue-600 p-6 rounded-3xl shadow-lg flex items-center gap-5 active:scale-95 transition-all cursor-pointer group shadow-blue-200">
+                <div class="bg-white/20 p-4 rounded-2xl text-white group-hover:rotate-6 transition-transform"><i data-lucide="camera"></i></div>
+                <div class="flex-1">
+                    <p class="font-bold text-white">Analizar Accidente</p>
+                    <p class="text-[11px] text-blue-100 font-medium">Análisis de fotos y partes</p>
+                </div>
+                <i data-lucide="chevron-right" class="text-white/40"></i>
             </div>
 
-            <div onclick="useFeature('Generar PDF')" class="bg-green-600 p-5 rounded-3xl shadow-sm flex items-center gap-4 active:scale-95 transition-all cursor-pointer">
-                <div class="bg-white/20 p-4 rounded-2xl text-white"><i data-lucide="file-text"></i></div>
-                <div class="flex-1 font-bold text-white">Generar Escritos PDF</div>
-                <i data-lucide="chevron-right" class="text-white/50"></i>
+            <div onclick="accessFeature('Escrito PDF')" class="bg-[#22C55E] p-6 rounded-3xl shadow-lg flex items-center gap-5 active:scale-95 transition-all cursor-pointer group shadow-green-100">
+                <div class="bg-white/20 p-4 rounded-2xl text-white group-hover:rotate-6 transition-transform"><i data-lucide="file-text"></i></div>
+                <div class="flex-1">
+                    <p class="font-bold text-white text-md leading-tight">Generar Escrito Legal</p>
+                    <p class="text-[11px] text-green-100 font-medium leading-tight">PDF listo para presentar</p>
+                </div>
+                <i data-lucide="chevron-right" class="text-white/40"></i>
             </div>
         </main>
     </div>
 
-    <!-- Navegación -->
-    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t p-4 flex justify-around items-center safe-area-bottom">
-        <div class="text-ecuador flex flex-col items-center"><i data-lucide="home"></i><span class="text-[10px]">Inicio</span></div>
-        <div class="text-gray-300 flex flex-col items-center"><i data-lucide="briefcase"></i><span class="text-[10px]">Mis Casos</span></div>
-        <div class="text-gray-300 flex flex-col items-center"><i data-lucide="user"></i><span class="text-[10px]">Perfil</span></div>
+    <!-- NAVEGACIÓN INFERIOR -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t p-4 flex justify-around items-center z-[40] pb-6">
+        <div class="text-[#003087] flex flex-col items-center"><i data-lucide="layout-dashboard"></i><span class="text-[10px] font-bold mt-1">Inicio</span></div>
+        <div class="text-gray-300 flex flex-col items-center"><i data-lucide="history"></i><span class="text-[10px] mt-1">Historial</span></div>
+        <div class="text-gray-300 flex flex-col items-center"><i data-lucide="settings"></i><span class="text-[10px] mt-1">Ajustes</span></div>
     </nav>
 
     <script>
-        // Inicializar iconos
         lucide.createIcons();
 
-        // Lógica de Negocio
+        // Variables de Estado
         let queriesUsed = 0;
-        let isPremium = false;
+        let isSubscribed = false;
 
-        // Ocultar splash tras 2 segundos
+        // Quitar Splash tras 2.5 seg
         setTimeout(() => {
-            document.getElementById('splash').style.display = 'none';
-        }, 2000);
+            const splash = document.getElementById('splash');
+            splash.classList.add('opacity-0');
+            setTimeout(() => splash.style.display = 'none', 500);
+        }, 2500);
 
-        function useFeature(name) {
-            if (!isPremium && queriesUsed >= 1) {
+        // Función de acceso Freemium
+        function accessFeature(name) {
+            // BLOQUEO: Si no ha pagado y ya usó 1 consulta
+            if (!isSubscribed && queriesUsed >= 1) {
                 document.getElementById('upgrade-screen').style.display = 'flex';
                 return;
             }
-            
+
+            // Si pasa el filtro, consume la consulta
             queriesUsed++;
-            alert("Iniciando: " + name + "\n(Esta es tu consulta gratis del mes)");
+            alert(`Abriendo: ${name}\n\nNota: Esta es tu consulta gratuita del mes.`);
         }
 
+        // Simulación de Pago con PayPhone
         function payWithPayPhone() {
-            // Aquí se integraría el SDK de PayPhone
-            // Por ahora simulamos el éxito
-            alert("Redirigiendo a la pasarela de PayPhone Ecuador ($9.99)...");
+            const payButton = event.currentTarget;
+            payButton.innerHTML = "Procesando...";
+            payButton.disabled = true;
+
+            // Simulación de respuesta de PayPhone
             setTimeout(() => {
-                isPremium = true;
-                document.getElementById('upgrade-screen').style.display = 'none';
-                alert("¡Felicidades! Ahora tienes acceso Premium ilimitado.");
+                isSubscribed = true;
+                document.getElementById('upgrade-screen').classList.add('opacity-0');
+                setTimeout(() => {
+                    document.getElementById('upgrade-screen').style.display = 'none';
+                    alert("¡Suscripción Mensual Activada!\nHas desbloqueado acceso ilimitado por $9.99.");
+                }, 500);
             }, 2000);
         }
     </script>
