@@ -1,0 +1,17 @@
+{
+  "name": "Tránsito IA Ecuador",
+  "short_name": "TránsitoIA",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#003087",
+  "theme_color": "#003087",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1048/1048953.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
